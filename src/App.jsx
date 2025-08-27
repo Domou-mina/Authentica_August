@@ -26,38 +26,24 @@ const QUESTIONS = [
     ]
   },
   {
-    question: <>커피의 무게감에 대한 <br />취향은 어떤가요?</>,
+    question: <>커피가 줄 수 있는 힘 중, <br />어떤 게 더 필요하세요?</>,
     options: [
-      { label: <>진하고 묵직한 바디감의 커피가 좋아요</>, value: "J" },
-      { label: <>가볍고 산뜻한 느낌, <br /> 드립처럼 맑은 맛이 좋아요</>, value: "P" }
+      { label: <>활기를 주고 기분을 끌어올려주는 커피</>, value: "E" },
+      { label: <>차분하게 마음을 정리해주는 커피</>, value: "I" }
     ]
   },
   {
-    question: <>새로운 커피를 마셔볼 때 <br />어떤 마음이 드세요?</>,
+    question: <>어떤 커피가 더 매력적인가요?</>,
     options: [
-      { label: <>이 커피, 가성비 괜찮은데? <br /> 앞으로 데일리로 마셔야지!</>, value: "N" },
-      { label: <>이런 커피 처음인데? <br /> 뭔가 경험한 느낌이 들어요</>, value: "S" }
-    ]
-  },
-  {
-    question: <>커피를 고를 때 <br />당신의 선택 기준은?</>,
-    options: [
-      { label: <>눈에 띄는 향, <br /> 확실한 개성이 있는 커피가 좋아요</>, value: "E" },
-      { label: <>조용히 스며들 듯 <br /> 은은한 커피가 더 매력적이에요</>, value: "I" }
-    ]
-  },
-  {
-    question: <>커피를 마신 후 <br />어떤 여운이 더 좋으세요?</>,
-    options: [
-      { label: <>입 안에 오래 남는 묵직한 여운, <br /> 마치 진한 초콜릿처럼</>, value: "J" },
-      { label: <>마시고 나면 깔끔하게 사라지는 <br /> 청량한 피니시</>, value: "P" }
+      { label: <>강렬하고 또렷한 캐릭터가 있는 커피</>, value: "E" },
+      { label: <>자연스럽고 섬세하게 다가오는 커피</>, value: "I" }
     ]
   }
 ];
 
 const QUESTIONS_EN = [
   {
-    question: <>What kind of flavor do you prefer <br />when you take a sip of coffee?</>,
+    question: <>What kind of flavor <br />do you prefer when you take a sip of coffee?</>,
     options: [
       { label: <>Flavor that fills your mouth <br />and has a strong presence</>, value: "E" },
       { label: <>Flavor that is subtle and delicate</>, value: "I" }
@@ -67,53 +53,47 @@ const QUESTIONS_EN = [
     question: <>What is your usual criteria <br />for choosing coffee?</>,
     options: [
       { label: <>Affordable price and good taste <br />for daily consumption</>, value: "N" },
-      { label: <>Special experience and unique flavor, <br />even if it's a bit pricey</>, value: "S" }
+      { label: <>Special experience and <br />unique flavor, even if it's a bit pricey</>, value: "S" }
     ]
   },
   {
-    question: <>Which flavor profile do you prefer <br />in your coffee?</>,
+    question: <>Which flavor profile do you<br /> prefer in your coffee?</>,
     options: [
       { label: <>Nutty and chocolatey flavors, <br />like hazelnut or caramel</>, value: "T" },
       { label: <>Fruity and floral flavors, <br />like citrus or berries</>, value: "F" }
     ]
   },
   {
-    question: <>What kind of body do you prefer <br />in your coffee?</>,
+    question: <>Which power do you need more from coffee?</>,
     options: [
-      { label: <>Rich and heavy body, <br />like espresso</>, value: "J" },
-      { label: <>Light and refreshing body, <br />like pour-over</>, value: "P" }
+      { label: <>Coffee that energizes <br />and lifts your mood</>, value: "E" },
+      { label: <>Coffee that calms <br />and organizes your mind</>, value: "I" }
     ]
   },
   {
-    question: <>How do you feel <br />when trying a new coffee?</>,
+    question: <>Which coffee is more attractive to you?</>,
     options: [
-      { label: <>This coffee is a great value! <br />I'll make it my daily coffee!</>, value: "N" },
-      { label: <>I've never had a coffee like this before! <br />It's a new experience!</>, value: "S" }
-    ]
-  },
-  {
-    question: <>What is your priority <br />when choosing a coffee?</>,
-    options: [
-      { label: <>A coffee with a unique <br />and distinctive flavor</>, value: "E" },
-      { label: <>A coffee with a subtle <br />and refined flavor</>, value: "I" }
-    ]
-  },
-  {
-    question: <>What kind of finish do you prefer <br />in your coffee?</>,
-    options: [
-      { label: <>A long and rich finish, <br />like a fine wine</>, value: "J" },
-      { label: <>A clean and refreshing finish, <br />like a spring morning</>, value: "P" }
+      { label: <>Coffee with a strong<br /> and clear character</>, value: "E" },
+      { label: <>Coffee that approaches naturally<br /> and delicately</>, value: "I" }
     ]
   }
 ];
 
 function getResultType(answers) {
-  const counts = { E: 0, I: 0, N: 0, S: 0, T: 0, F: 0, J: 0, P: 0 };
-  answers.forEach((ans) => {
-    if (counts[ans] !== undefined) counts[ans]++;
+  // Only 5 questions, E/I appears 3 times, N/S and T/F 1 time each. All results are P (no J question).
+  let eCount = 0, iCount = 0, nCount = 0, sCount = 0, tCount = 0, fCount = 0;
+  answers.forEach((ans, idx) => {
+    if (ans === "E") eCount++;
+    if (ans === "I") iCount++;
+    if (ans === "N") nCount++;
+    if (ans === "S") sCount++;
+    if (ans === "T") tCount++;
+    if (ans === "F") fCount++;
   });
-  const getType = (a, b) => (counts[a] >= counts[b] ? a : b);
-  return getType("E", "I") + getType("N", "S") + getType("T", "F") + getType("J", "P");
+  const eOrI = eCount >= 2 ? "E" : "I";
+  const nOrS = nCount >= sCount ? "N" : "S";
+  const tOrF = tCount >= fCount ? "T" : "F";
+  return eOrI + nOrS + tOrF + "P"; // Always P
 }
 
 const LETTER_DESCRIPTIONS = {
@@ -323,6 +303,26 @@ export default function App() {
 
     if (step === (language === "ko" ? QUESTIONS.length : QUESTIONS_EN.length)) {
       const result = getResultType(answers);
+      // GA4 결과 페이지 이벤트
+      if (typeof window.gtag === 'function') {
+        // 기존 show_result 이벤트
+        window.gtag('event', 'show_result', {
+          event_category: 'CoffeeTest',
+          event_label: result
+        });
+        // MBTI + 커피 측정항목 이벤트
+        let coffee = '';
+        if (language === 'en') {
+          coffee = MBTI_RESULTS_EN[result]?.main?.coffee || '';
+        } else {
+          coffee = MBTI_RESULTS[result]?.main?.coffee || '';
+        }
+        window.gtag('event', 'mbti_result', {
+          event_category: 'MBTI_Coffee',
+          mbti: result,
+          coffee: coffee
+        });
+      }
       console.log("📤 postMessage 발송:", result);
       if (result !== "INFJ") {
         window.parent.postMessage({ type: 'SHOW_PRODUCTS', mbti: result }, 'https://authenticacoffee.com');
@@ -342,22 +342,27 @@ export default function App() {
   };
 
 
+const J_BEANS = [
+  'AUTHENTICA House Blend', '어센티카 하우스 블렌드',
+  'Floral Vanilla Blend', '플로럴 바닐라 블렌드',
+  'Guatemala Blend', '과테말라 블렌드',
+  'Golden Honey Blend', '골든 허니 블렌드',
+  'Tropical Floral Blend', '트로피칼 플로럴 블렌드',
+  'Colombia Cofinet Caturra Sugarcane Decaf', '콜롬비아 코피넷 카투라 슈가케인 디카페인'
+];
+const J_MBTIS = ['INFJ', 'ENFJ', 'ENTJ', 'INTJ', 'INTJ-D'];
+
 const ResultCard = ({ resultType, language = 'ko' }) => {
   const result = language === 'en' ? MBTI_RESULTS_EN[resultType] : MBTI_RESULTS[resultType];
-  if (!result) return null;
+  // 메인 커피가 J 계열이면 null 반환
+  if (!result || J_MBTIS.some(j => resultType.startsWith(j)) || J_BEANS.some(bean => (result.main.coffee||'').replace(/<[^>]+>/g, '').trim().includes(bean))) return null;
   return (
     <div
-      className="bg-white shadow-[0_4px_24px_0_rgba(0,0,0,0.08)] rounded-2xl px-6 sm:px-12 py-12 text-left relative w-[430px] max-w-[95vw] mx-auto mt-0 border border-[#ececec]"
+      className="bg-white shadow-[0_4px_24px_0_rgba(0,0,0,0.08)] rounded-2xl px-6 sm:px-12 py-8 text-left relative w-[430px] max-w-[95vw] mx-auto mt-0 border border-[#ececec]"
       style={{ minHeight: 520, fontFamily: 'NanumSquareNeo, sans-serif' }}
     >
       {/* MBTI 타입 및 디바이더 */}
-      <div className="mb-1">
-        <span className="block text-[#121212] text-[44px] font-black leading-[1.6] tracking-tight"
-          style={{ letterSpacing: '-1.5px', fontFamily: 'FilsonPro, sans-serif' }}>
-          {resultType}
-        </span>
-      </div>
-      {/* 추천커피 소제목 및 커피명 */}
+            {/* 추천커피 소제목 및 커피명 */}
       <div className="mb-0.5">
         <span className="block text-[19px] font-bold text-[#121212] mb-0.5 leading-[1.25]"
           style={{ fontFamily: 'NanumSquareNeo, sans-serif' }}>
@@ -405,25 +410,38 @@ const ResultCard = ({ resultType, language = 'ko' }) => {
           <div className="border-t border-[#d9d9d9] my-2.5"></div>
         </span>
         <div className="space-y-3">
-          {result.sub.map((item, idx) => (
-            <div key={idx} className="mb-1">
-              <span className="block text-[15px] text-[#888] leading-[1.5] mb-0.5" style={{ fontFamily: 'NanumSquareNeo, sans-serif' }}>{item.title}</span>
-              {item.coffee.includes('<br') ? (
-  <span
-    className="block text-[16px] font-bold text-[#121212] leading-[1.5]"
-    style={language === 'en' ? { fontFamily: 'FilsonPro, sans-serif' } : { fontFamily: 'NanumSquareNeo, sans-serif' }}
-    dangerouslySetInnerHTML={{ __html: item.coffee }}
-  />
-) : (
-  <span
-    className="block text-[16px] font-bold text-[#121212] leading-[1.5]"
-    style={language === 'en' ? { fontFamily: 'FilsonPro, sans-serif' } : { fontFamily: 'NanumSquareNeo, sans-serif' }}
-  >
-    {item.coffee}
-  </span>
-)}
-            </div>
-          ))}
+          {result.sub.filter(item => {
+  // MBTI가 J 계열이거나 커피명이 J_BEANS에 포함되면 제외
+  if ((item.mbti && J_MBTIS.some(j => item.mbti.startsWith(j))) || J_BEANS.some(bean => (item.coffee||'').replace(/<[^>]+>/g, '').trim().includes(bean))) return false;
+  const txt = (item.title + ' ' + item.coffee).toLowerCase();
+  // 기존의 더치/제트 필터도 유지
+  return (
+    !txt.includes('더치') &&
+    !txt.includes('dutch') &&
+    !txt.includes('cold drip') &&
+    !txt.includes('제트') &&
+    !txt.includes('jet') &&
+    !/\bj\b|j-bean|j 계열/.test(txt)
+  );
+}).map((item, idx) => (
+  <div key={idx} className="mb-1">
+    <span className="block text-[15px] text-[#888] leading-[1.5] mb-0.5" style={{ fontFamily: 'NanumSquareNeo, sans-serif' }}>{item.title}</span>
+    {item.coffee.includes('<br') ? (
+      <span
+        className="block text-[16px] font-bold text-[#121212] leading-[1.5]"
+        style={language === 'en' ? { fontFamily: 'FilsonPro, sans-serif' } : { fontFamily: 'NanumSquareNeo, sans-serif' }}
+        dangerouslySetInnerHTML={{ __html: item.coffee }}
+      />
+    ) : (
+      <span
+        className="block text-[16px] font-bold text-[#121212] leading-[1.5]"
+        style={language === 'en' ? { fontFamily: 'FilsonPro, sans-serif' } : { fontFamily: 'NanumSquareNeo, sans-serif' }}
+      >
+        {item.coffee}
+      </span>
+    )}
+  </div>
+))}
         </div>
       </div>
     </div>
@@ -443,34 +461,49 @@ const ResultCard = ({ resultType, language = 'ko' }) => {
       <AnimatePresence mode="wait">
         {!isStarted ? (
           <motion.div
-  key="start"
-  initial={{ opacity: 0, y: 0 }}
-  animate={{ opacity: 1, y: 0 }}
-  exit={{ opacity: 0, y: 0 }}
-  transition={{ duration: 0.25, ease: "easeInOut" }}
-  className="bg-[#fdfafa] shadow-xl rounded-2xl py-20 px-4 sm:px-8 text-center relative w-full max-w-[95vw] min-w-0 mx-auto"
->
-            <div className="flex flex-col items-center w-full">
-              <div className="mb-8 text-center text-[#121212] text-[20px] font-medium leading-tight">나에게 꼭 맞는 <br />커피를 찾아볼까요?</div>
+            key="start"
+            initial={{ opacity: 0, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="bg-[#fff] w-full flex flex-col items-center pt-0"
+          >
+            <div className="bg-[#fcf9f9] rounded-2xl shadow-lg px-6 sm:px-12 py-14 flex flex-col items-center w-[430px] max-w-[95vw] mx-auto mt-0 border border-[#ececec]"
+                style={{ marginTop: 0, fontFamily: 'NanumSquareNeo, sans-serif' }}>
+              <div className="mb-8 text-center text-[#121212] text-[22px] font-semibold leading-tight" style={{ fontFamily: 'NanumSquareNeo, sans-serif', lineHeight: 1.33 }}>
+                Find My Coffee<br />at AUTHENTICA
+              </div>
               <button
-                onClick={() => { setLanguage("ko"); setIsStarted(true); }}
-                className="w-full h-[56px] rounded-full border border-[#121212] text-[20px] font-medium text-[#121212] bg-transparent hover:bg-[#121212] hover:text-white transition-colors duration-150"
-                style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.13)' }}
+                onClick={() => {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'start_test', {
+      event_category: 'CoffeeTest',
+      event_label: 'ko'
+    });
+  }
+  setLanguage("ko");
+  setIsStarted(true);
+}}
+                className="w-[220px] h-[48px] rounded-full border border-[#121212] text-[18px] font-medium text-[#121212] mb-4 bg-white hover:bg-[#121212] hover:text-white transition-colors duration-150"
+                style={{ fontFamily: 'NanumSquareNeo, sans-serif' }}
               >
-                나의 커피찾으러 가기
+                한국어
               </button>
-            </div>
-            <div className="w-full flex justify-center my-10">
-              <div className="border-t border-[#121212] w-full"></div>
-            </div>
-            <div className="flex flex-col items-center w-full">
-              <div className="mb-8 text-center text-[#121212] text-[20px] font-medium leading-tight">Do you want to find <br />your best coffee?</div>
               <button
-                onClick={() => { setLanguage("en"); setIsStarted(true); }}
-                className="w-full h-[56px] rounded-full border border-[#121212] text-[20px] font-medium text-[#121212] bg-transparent hover:bg-[#121212] hover:text-white transition-colors duration-150"
-                style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.13)' }}
+                onClick={() => {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'start_test', {
+      event_category: 'CoffeeTest',
+      event_label: 'en'
+    });
+  }
+  setLanguage("en");
+  setIsStarted(true);
+}}
+                className="w-[220px] h-[48px] rounded-full border border-[#121212] text-[18px] font-medium text-[#121212] bg-white hover:bg-[#121212] hover:text-white transition-colors duration-150"
+                style={{ fontFamily: 'NanumSquareNeo, sans-serif' }}
               >
-                Let's go!
+                English
               </button>
             </div>
           </motion.div>
